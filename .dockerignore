@@ -1,0 +1,9 @@
+.git
+**/bin
+**/obj
+**/node_modules
+frontend/dist
+backend/wwwroot
+**/data
+.env
+.DS_Store

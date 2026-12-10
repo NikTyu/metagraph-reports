@@ -1,0 +1,14 @@
+services:
+  reports:
+    environment:
+      Metagraph__BaseUrl: http://metagraph-demo:5080/
+    depends_on:
+      metagraph-demo:
+        condition: service_started
+
+  metagraph-demo:
+    build:
+      context: .
+      target: demo
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-5080}:5080"

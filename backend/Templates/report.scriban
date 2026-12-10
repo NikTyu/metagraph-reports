@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ report.title | html.escape }}</title>
+<style>
+:root{color:#172135;background:#fff;font:14px/1.5 system-ui,sans-serif}
+body{max-width:1100px;margin:0 auto;padding:24px;--accent:#4338ca;--tint:#eef2ff}
+body.summary{--accent:#115e59;--tint:#ecfdf5}
+body.card{--accent:#244574;--tint:#eff6ff}
+body.slice{--accent:#7c4510;--tint:#fffbeb}
+header{border-top:4px solid var(--accent);border-bottom:1px solid #e2e8f0;padding:16px 0;margin-bottom:20px}
+h1{font-size:clamp(20px,4vw,27px);line-height:1.2;margin:0 0 8px;overflow-wrap:anywhere}
+h2{font-size:15px;margin:0 0 8px;color:var(--accent);overflow-wrap:anywhere}
+.meta{color:#526179;font-size:12px;display:flex;flex-wrap:wrap;gap:6px 16px}
+section{margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+th{background:var(--tint);color:var(--accent);font-weight:650}
+td,th{padding:9px 10px;border-bottom:1px solid #e2e8f0;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}
+.card td:first-child{padding-left:calc(10px + min(var(--depth,0),6) * 10px);font-weight:600}
+.summary h2{background:var(--tint);border-radius:5px;padding:8px 10px}
+.stats{background:var(--tint);padding:10px 12px;border-radius:6px;margin:12px 0;overflow-wrap:anywhere}
+.stats span{display:inline-block;margin-right:14px}
+.note{color:#526179;font-size:13px}
+@media print{body{padding:0}thead{display:table-header-group}}
+@media screen and (max-width:470px){
+  body{padding:16px}
+  .table-wrap{overflow-x:auto}
+  th,td{min-width:5rem;overflow-wrap:normal;word-break:normal}
+}
+</style>
+</head>
+<body class="{{ report.style | html.escape }}">
+<header>
+  <h1>{{ report.title | html.escape }}</h1>
+  <div class="meta"><span>Сформирован: {{ report.formatted_date | html.escape }}</span><span>Ревизия: {{ report.revision | html.escape }}</span>
+  {{ if report.author && report.author != "" }}<span>Автор: {{ report.author | html.escape }}</span>{{ end }}</div>
+</header>
+{{ if report.truncated }}<p class="note">Предпросмотр первых {{ report.row_count }} записей. Сортировка, группировка и итоги рассчитаны по этой выборке.</p>{{ end }}
+{{ if report.row_count == 0 }}<p class="note">{{ empty_message | html.escape }}</p>{{ end }}
+{{ for group in report.groups }}
+{{ if group.rows.size > 0 }}
+<section>
+  {{ if group.label }}<h2>{{ group.label | html.escape }}</h2>{{ end }}
+  <div class="table-wrap">
+  <table>
+    <thead><tr>{{ for heading in report.headers }}<th scope="col">{{ heading | html.escape }}</th>{{ end }}</tr></thead>
+    <tbody>
+    {{ for row in group.rows }}
+      <tr{{ if row.depth }} style="--depth:{{ row.depth }}"{{ end }}>{{ for cell in row.cells }}<td>{{ cell | html.escape }}</td>{{ end }}</tr>
+    {{ end }}
+    </tbody>
+  </table>
+  </div>
+  {{ if group.aggregates.size > 0 }}
+  <div class="stats"><strong>Подытог</strong>
+    {{ for value in group.aggregates }}<span>{{ report.aggregate_labels[for.index] | html.escape }}: {{ if value == "" }}—{{ else }}{{ value | html.escape }}{{ end }}</span>{{ end }}
+  </div>
+  {{ end }}
+</section>
+{{ end }}
+{{ end }}
+{{ if report.totals.size > 0 }}
+<div class="stats"><strong>Итого</strong>
+  {{ for value in report.totals }}<span>{{ report.aggregate_labels[for.index] | html.escape }}: {{ if value == "" }}—{{ else }}{{ value | html.escape }}{{ end }}</span>{{ end }}
+</div>
+{{ end }}
+</body>
+</html>

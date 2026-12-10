@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/Reports.Api.csproj" />
+  </Folder>
+  <Folder Name="/demo/">
+    <Project Path="demo/Metagraph.Demo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Reports.Tests.csproj" />
+  </Folder>
+</Solution>

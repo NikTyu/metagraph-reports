@@ -1,0 +1,21 @@
+{
+  "projects": [
+    { "id": "Atom#500", "title": "Запуск Q4", "description": "Подготовка квартального запуска." },
+    { "id": "Atom#501", "title": "Обновление портала", "description": "Работы над внутренним порталом." }
+  ],
+  "people": [
+    { "id": "Atom#301", "name": "Анна Смирнова" },
+    { "id": "Atom#302", "name": "Илья Волков" },
+    { "id": "Atom#303", "name": "Мария Соколова" }
+  ],
+  "tasks": [
+    { "id": "Atom#101", "keyId": "Key#901", "projectId": "Atom#500", "assigneeId": "Atom#301", "title": "Написать отчёт", "statusAt5": "В работе", "status": "Готова", "priority": "Высокий", "hours": 8, "dueDate": "2026-12-11" },
+    { "id": "Atom#102", "keyId": "Key#902", "projectId": "Atom#500", "assigneeId": "Atom#302", "title": "Проверить выгрузку", "status": "В работе", "priority": "Средний", "hours": 5, "dueDate": "2026-12-13" },
+    { "id": "Atom#103", "keyId": "Key#903", "projectId": "Atom#500", "assigneeId": "Atom#303", "title": "Подготовить шаблоны", "status": "Готова", "priority": "Высокий", "hours": 6, "dueDate": "2026-12-14" },
+    { "id": "Atom#104", "keyId": "Key#904", "projectId": "Atom#500", "assigneeId": "Atom#301", "title": "Собрать обратную связь", "status": "К выполнению", "priority": "Средний", "hours": 2, "dueDate": "2026-12-15" },
+    { "id": "Atom#105", "keyId": "Key#905", "projectId": "Atom#501", "assigneeId": "Atom#302", "title": "Обновить документацию", "status": "В работе", "priority": "Низкий", "hours": 3.5, "dueDate": "2026-12-16" },
+    { "id": "Atom#106", "keyId": "Key#906", "projectId": "Atom#500", "assigneeId": "Atom#303", "title": "Сверить список требований", "status": "Готова", "priority": "Средний", "hours": 4, "dueDate": "2026-12-16" },
+    { "id": "Atom#107", "keyId": "Key#907", "projectId": "Atom#501", "assigneeId": "Atom#301", "title": "Провести демонстрацию", "status": "К выполнению", "priority": "Высокий", "hours": 7, "dueDate": "2026-12-18" },
+    { "id": "Atom#108", "keyId": "Key#908", "projectId": "Atom#500", "assigneeId": "Atom#302", "title": "Настроить сбор метрик", "status": "В работе", "priority": "Средний", "hours": 4.5, "dueDate": "2026-12-19" }
+  ]
+}

@@ -1,0 +1,36 @@
+services:
+  reports:
+    build:
+      context: .
+      target: reports
+    ports:
+      - "127.0.0.1:${REPORTS_PORT:-8080}:8080"
+    environment:
+      Metagraph__BaseUrl: ${METAGRAPH_BASE_URL:-http://metagraph:5080/}
+      Metagraph__Token: ${METAGRAPH_TOKEN:-}
+      Reports__QuestPdfLicense: ${QUESTPDF_LICENSE:-Community}
+      ConnectionStrings__Hangfire: ${REPORTS_HANGFIRE_CONNECTION:-Host=reports-queue-db;Database=reports;Username=reports;Password=reports-local}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+    volumes:
+      - reports_data:/data
+    depends_on:
+      reports-queue-db:
+        condition: service_healthy
+
+  reports-queue-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: reports
+      POSTGRES_USER: reports
+      POSTGRES_PASSWORD: ${REPORTS_DB_PASSWORD:-reports-local}
+    volumes:
+      - reports_queue_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reports -d reports"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  reports_data:
+  reports_queue_data:
